@@ -1,0 +1,40 @@
+/* TravAIy Custom Animations & Component Polish */
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 5s ease-in-out 1.2s infinite;
+}
+
+/* Feature Tab Active / Inactive States */
+.feature-tab {
+  background-color: #ffffff;
+  border-color: rgba(10, 22, 128, 0.08);
+}
+
+.feature-tab:hover {
+  border-color: rgba(10, 22, 128, 0.25);
+  background-color: rgba(252, 253, 255, 0.95);
+}
+
+.feature-tab.active {
+  background-color: #ffffff;
+  border-color: #0A1680;
+  box-shadow: 0 12px 30px -12px rgba(10, 22, 128, 0.18);
+}
+
+/* Modal open lock */
+body.modal-open {
+  overflow: hidden;
+}
