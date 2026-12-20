@@ -37,7 +37,7 @@ const FEATURES_DATA = [
     ],
   },
   {
-    badge: "Aeri Adaptive Engine ☁️",
+    badge: "Lumi Adaptive Engine ⭐",
     mascot: "src/assets/mascot-thinking.png",
     title: "Tự động đổi phương án khi thời tiết xấu",
     desc: "Kết hợp dữ liệu thời tiết & giờ mở cửa thực tế. Nếu điểm ngoài trời sắp có mưa hoặc gió lớn, hệ thống gợi ý điểm trong nhà gần nhất cùng tầm giá.",
