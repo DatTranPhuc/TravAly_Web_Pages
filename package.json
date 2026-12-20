@@ -1,0 +1,10 @@
+{
+  "name": "travaiy-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TravAIy Landing Page & APK Download",
+  "scripts": {
+    "dev": "npx --yes serve -l 4173 .",
+    "start": "npx --yes serve -l 4173 ."
+  }
+}
