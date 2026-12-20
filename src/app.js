@@ -10,18 +10,18 @@ const APK_CONFIG = {
   minAndroid: "Android 8.0+",
 };
 
-// Dữ liệu 5 tính năng cốt lõi đồng bộ với prototype TravAIy
+// Dữ liệu 5 tính năng cốt lõi đồng bộ 100% với mockData.ts trong prototype TravAIy
 const FEATURES_DATA = [
   {
     badge: "Lumi AI Planner ⭐",
     mascot: "src/assets/mascot-laptop-happy.png",
     title: "Tạo lịch trình theo Ngân sách & Sở thích",
-    desc: "Không đưa ra lịch trình rập khuôn. TravAIy tính toán chi phí ăn uống, vé tham quan và khoảng cách di chuyển để đảm bảo chuyến đi vừa túi tiền sinh viên.",
-    mascotQuote: "“Ngân sách 2.5 triệu cho 3 ngày ở Đà Lạt? Để Lumi lo!”",
+    desc: "Không đưa ra lịch trình rập khuôn. TravAIy tính toán chi phí ăn uống, vé tham quan và khoảng cách di chuyển để đảm bảo chuyến đi vừa túi tiền.",
+    mascotQuote: "“Ngân sách 2.5 – 2.75 triệu cho 3N2Đ Đà Nẵng? Để Lumi lo!”",
     previewItems: [
-      { label: "Điểm đến", value: "Đà Lạt • 3 ngày 2 đêm" },
-      { label: "Ngân sách tối đa", value: "2.500.000đ / người" },
-      { label: "Phong cách", value: "Chill • Săn mây • Quán địa phương" },
+      { label: "Chuyến đi mẫu", value: "Đà Nẵng 3N2Đ • Mã mời TRAV123" },
+      { label: "Chi phí dự kiến", value: "~2.750.000đ / người (Vừa túi tiền)" },
+      { label: "Điểm phải ghé", value: "Cầu Vàng • Sơn Trà • Phố cổ Hội An" },
     ],
   },
   {
@@ -29,22 +29,22 @@ const FEATURES_DATA = [
     mascot: "src/assets/mascot-waving.png",
     title: "Bình chọn & Chốt kèo nhóm siêu nhanh",
     desc: "Giải quyết triệt để cảnh gửi 50 link qua Messenger rồi không ai chốt. Mọi thành viên vào Group Space để chat, đề xuất địa điểm và vote trực tiếp.",
-    mascotQuote: "“4/4 thành viên đã vote đồng ý Đồi Chè Cầu Đất!”",
+    mascotQuote: "“Minh Anh vừa bình chọn quán Bánh khọt Gốc Vú Sữa trong nhóm!”",
     previewItems: [
-      { label: "Đồi Chè Cầu Đất", value: "👍 4/4 thành viên đồng ý" },
-      { label: "Lẩu gà lá é Tao Ngộ", value: "👍 3/4 thành viên đồng ý" },
-      { label: "Trạng thái nhóm", value: "Đã chốt lịch trình Ngày 1" },
+      { label: "Bánh khọt Gốc Vú Sữa", value: "👍 4/4 thành viên đồng ý" },
+      { label: "Mũi Nghinh Phong & Cổng Trời", value: "👍 3/4 thành viên đồng ý" },
+      { label: "Trạng thái nhóm", value: "Vũng Tàu 2N1Đ • Đã chốt Ngày 1" },
     ],
   },
   {
     badge: "Aeri Adaptive Engine ☁️",
     mascot: "src/assets/mascot-thinking.png",
     title: "Tự động đổi phương án khi thời tiết xấu",
-    desc: "Kết hợp dữ liệu thời tiết & giờ mở cửa thực tế. Nếu điểm ngoài trời sắp có mưa, hệ thống lập tức gợi ý điểm trong nhà gần nhất cùng tầm giá.",
-    mascotQuote: "“16:30 có mưa nhẹ, mình chuyển sang cafe trong nhà nhé!”",
+    desc: "Kết hợp dữ liệu thời tiết & giờ mở cửa thực tế. Nếu điểm ngoài trời sắp có mưa hoặc gió lớn, hệ thống gợi ý điểm trong nhà gần nhất cùng tầm giá.",
+    mascotQuote: "“Hôm nay TP.HCM nắng đẹp 31°C, rất lý tưởng đi Bến Bạch Đằng!”",
     previewItems: [
-      { label: "Cảnh báo", value: "Mưa nhẹ lúc 16:30 tại Hồ Xuân Hương" },
-      { label: "Phương án thay thế", value: "Tiệm Cafe Túi Mơ To (cách 2.1km)" },
+      { label: "Thông báo thời tiết", value: "TP.HCM 31°C • Nắng đẹp" },
+      { label: "Phương án dự phòng mưa", value: "Cà phê Chung cư 42 Nguyễn Huệ (0.9 km)" },
       { label: "Thao tác", value: "1 chạm để cập nhật cho cả nhóm" },
     ],
   },
@@ -52,24 +52,24 @@ const FEATURES_DATA = [
     badge: "Explore & Wishlist 🧭",
     mascot: "src/assets/mascot-nonla.png",
     title: "Khám phá từ Review thật & Lưu Wishlist",
-    desc: "Tổng hợp địa điểm đang thịnh hành kèm đánh giá thực tế từ cộng đồng du lịch tự túc. Thấy chỗ nào hay, lưu ngay vào Wishlist để dùng cho lần sau.",
+    desc: "Tổng hợp 68+ địa điểm TP.HCM, 45+ điểm Vũng Tàu kèm đánh giá thực tế từ cộng đồng (Hà My, Tuấn Khang...). Lưu ngay vào Wishlist cá nhân.",
     mascotQuote: "“62% bạn trẻ tin gợi ý từ người đi thật hơn quảng cáo!”",
     previewItems: [
-      { label: "Trending tuần này", value: "Tà Xùa • Phú Quý • Đà Lạt" },
-      { label: "Nguồn đánh giá", value: "UGC Review & Ảnh thực tế" },
-      { label: "Đã lưu Wishlist", value: "12 địa điểm yêu thích" },
+      { label: "Phố đêm & Ẩm thực Sài Gòn", value: "16 địa điểm • Cơm tấm Ba Ghiền, Landmark 81" },
+      { label: "Check-in biển Vũng Tàu", value: "12 địa điểm • Bãi Sau, Hải Đăng, Soho Coffee" },
+      { label: "Đánh giá nổi bật", value: "★ 4.9 từ cộng đồng du lịch tự túc" },
     ],
   },
   {
     badge: "Wallet, Expense & Recap 💸",
     mascot: "src/assets/mascot-camera.png",
     title: "Chia tiền nhóm, Ví giấy tờ & Trip Recap",
-    desc: "Lưu vé xe/khách sạn trong Travel Wallet, ghi chi tiêu để cuối chuyến chia tiền sòng phẳng, và xuất ngay ảnh Trip Recap / Photobooth cực xịn.",
-    mascotQuote: "“Chuyến đi kết thúc trọn vẹn, cùng lưu lại kỷ niệm nhé!”",
+    desc: "Lưu vé xe/khách sạn trong Travel Wallet, ghi chi tiêu Vũng Tàu 2N1Đ để cuối chuyến chia tiền sòng phẳng cho 4 thành viên, và xuất ảnh Trip Recap.",
+    mascotQuote: "“Chuyến đi kết thúc trọn vẹn, cùng lưu Photobooth kỷ niệm nhé!”",
     previewItems: [
-      { label: "Tổng chi nhóm", value: "8.400.000đ (4 người)" },
-      { label: "Mỗi người cần trả", value: "2.100.000đ • Đã cân bằng" },
-      { label: "Trip Recap", value: "Sẵn sàng chia sẻ TikTok / IG Story" },
+      { label: "Nhóm Vũng Tàu 2N1Đ", value: "4 thành viên • Đã cân bằng chi phí" },
+      { label: "Travel Wallet", value: "Lưu vé xe, phòng khách sạn & QR check-in" },
+      { label: "Trip Recap", value: "Album ảnh & Photobooth sẵn sàng chia sẻ" },
     ],
   },
 ];
