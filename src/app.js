@@ -117,8 +117,8 @@ function initFeatureTabs() {
           <span class="inline-block px-3.5 py-1 rounded-full bg-highlight text-primary text-xs font-extrabold">${item.badge}</span>
           <img src="${item.mascot}" alt="${item.badge}" class="w-16 h-16 object-contain shrink-0" />
         </div>
-        <h3 class="font-heading font-extrabold text-2xl text-primary mt-2">${item.title}</h3>
-        <p class="text-sm text-mutedtext mt-2 leading-relaxed">${item.desc}</p>
+        <h3 class="font-brand text-2xl sm:text-3xl text-primary mt-2">${item.title}</h3>
+        <p class="text-sm text-mutedtext mt-2 leading-relaxed font-semibold">${item.desc}</p>
 
         <div class="mt-6 space-y-3">
           ${item.previewItems
