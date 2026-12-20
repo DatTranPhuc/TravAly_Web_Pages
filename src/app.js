@@ -17,11 +17,11 @@ const FEATURES_DATA = [
     mascot: "src/assets/mascot-laptop-happy.png",
     title: "Tạo lịch trình theo Ngân sách & Sở thích",
     desc: "Không đưa ra lịch trình rập khuôn. TravAIy tính toán chi phí ăn uống, vé tham quan và khoảng cách di chuyển để đảm bảo chuyến đi vừa túi tiền.",
-    mascotQuote: "“Ngân sách 2.5 – 2.75 triệu cho 3N2Đ Đà Nẵng? Để Lumi lo!”",
+    mascotQuote: "“Ngân sách 2.5 triệu cho chuyến đi TP.HCM hoặc Vũng Tàu? Để Lumi lo!”",
     previewItems: [
-      { label: "Chuyến đi mẫu", value: "Đà Nẵng 3N2Đ • Mã mời TRAV123" },
-      { label: "Chi phí dự kiến", value: "~2.750.000đ / người (Vừa túi tiền)" },
-      { label: "Điểm phải ghé", value: "Cầu Vàng • Sơn Trà • Phố cổ Hội An" },
+      { label: "Chuyến đi mẫu", value: "TP. Hồ Chí Minh 3N2Đ • Mã mời TRAV123" },
+      { label: "Ngân sách dự kiến", value: "2.500.000đ / người (Vừa túi tiền)" },
+      { label: "Điểm phải ghé", value: "Dinh Độc Lập • Nguyễn Huệ • Chợ Bến Thành" },
     ],
   },
   {
