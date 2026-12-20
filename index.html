@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TravAIy — Trợ lý du lịch AI & Lập lịch trình nhóm thông minh</title>
-  <meta name="description" content="TravAIy giúp bạn biến cảm hứng du lịch thành lịch trình cá nhân hóa theo ngân sách, bình chọn cùng hội bạn và tự động thích nghi khi thời tiết thay đổi. Tải APK cho Android ngay!" />
+  <title>TravAIy — Trợ lý du lịch AI &amp; Lập lịch trình nhóm thông minh</title>
+  <meta name="description" content="TravAIy giúp bạn biến cảm hứng du lịch thành lịch trình cá nhân hóa theo ngân sách, bình chọn cùng hội bạn, chia tiền nhóm và lưu giữ kỷ niệm. Tải APK cho Android ngay!" />
+  <link rel="icon" type="image/png" href="src/assets/app-icon-dark.png" />
 
-  <!-- Google Fonts: Be Vietnam Pro & Plus Jakarta Sans -->
+  <!-- Google Fonts matching TravAIy App: Nunito & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,19 +19,21 @@
       theme: {
         extend: {
           colors: {
-            ocean: '#0A1680',
-            skybrand: '#93B2F8',
-            butter: '#FBEDB0',
-            pastelorange: '#F1B94C',
-            cream: '#FCFDFF',
+            primary: '#0F2C59',
+            secondary: '#86C5FF',
+            highlight: '#FFF8E6',
+            accent: '#FFA62B',
+            canvas: '#F4F8FD',
+            mutedtext: '#4A5F7A',
           },
           fontFamily: {
-            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
-            display: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'sans-serif'],
+            sans: ['Nunito', 'system-ui', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'Nunito', 'sans-serif'],
           },
           boxShadow: {
-            soft: '0 20px 50px -15px rgba(10, 22, 128, 0.12)',
-            card: '0 10px 30px -10px rgba(10, 22, 128, 0.08)',
+            card: '0 4px 20px rgba(15, 44, 89, 0.06)',
+            elevated: '0 20px 50px -12px rgba(15, 44, 89, 0.14)',
+            pill: '0 6px 18px rgba(15, 44, 89, 0.22)',
           }
         }
       }
@@ -39,207 +42,203 @@
 
   <link rel="stylesheet" href="src/styles.css" />
 </head>
-<body class="bg-cream text-slate-800 antialiased selection:bg-butter selection:text-ocean">
+<body class="bg-canvas text-primary antialiased selection:bg-highlight selection:text-primary">
 
   <!-- ==================== NAVBAR ==================== -->
-  <header id="navbar" class="sticky top-0 z-50 bg-cream/85 backdrop-blur-md border-b border-ocean/10 transition-shadow">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-      <!-- Brand Logo -->
+  <header id="navbar" class="sticky top-0 z-50 bg-canvas/85 backdrop-blur-md border-b border-primary/8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
+      <!-- Real Brand Logo -->
       <a href="#" class="flex items-center gap-2.5 group">
-        <div class="w-10 h-10 rounded-2xl bg-ocean flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-          <!-- Custom Star + Cloud Emblem -->
-          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 23H22.5C24.9853 23 27 20.9853 27 18.5C27 16.178 25.242 14.267 22.985 14.027C22.442 10.616 19.486 8 15.9 8C12.034 8 8.9 11.134 8.9 15C8.9 15.163 8.906 15.325 8.917 15.485C6.705 16.017 5.05 18.006 5.05 20.38C5.05 21.827 6.223 23 7.67 23H10Z" fill="#93B2F8"/>
-            <path d="M21.5 6L22.7 9.1L26 9.4L23.5 11.6L24.2 14.8L21.5 13.1L18.8 14.8L19.5 11.6L17 9.4L20.3 9.1L21.5 6Z" fill="#F1B94C"/>
-          </svg>
-        </div>
-        <div>
-          <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-ocean">Trav<span class="text-pastelorange">AI</span>y</span>
-          <span class="hidden sm:inline-block ml-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-butter text-ocean align-middle">Beta APK</span>
-        </div>
+        <img src="src/assets/logo-travaiy.png" alt="TravAIy Logo" class="h-10 sm:h-11 w-auto object-contain group-hover:scale-[1.03] transition-transform" />
+        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-highlight border border-accent/40 text-primary text-[11px] font-extrabold">
+          Android Beta
+        </span>
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
-        <a href="#van-de" class="hover:text-ocean transition-colors">Giải pháp</a>
-        <a href="#linh-vat" class="hover:text-ocean transition-colors">Lumi &amp; Aeri</a>
-        <a href="#tinh-nang" class="hover:text-ocean transition-colors">Tính năng</a>
-        <a href="#bang-gia" class="hover:text-ocean transition-colors">Gói dịch vụ</a>
-        <a href="#huong-dan-cai" class="hover:text-ocean transition-colors">Cài APK</a>
-        <a href="#faq" class="hover:text-ocean transition-colors">FAQ</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-mutedtext">
+        <a href="#van-de" class="hover:text-primary transition-colors">Giải pháp</a>
+        <a href="#linh-vat" class="hover:text-primary transition-colors">Linh vật Lumi</a>
+        <a href="#tinh-nang" class="hover:text-primary transition-colors">Tính năng</a>
+        <a href="#bang-gia" class="hover:text-primary transition-colors">Gói dịch vụ</a>
+        <a href="#huong-dan-cai" class="hover:text-primary transition-colors">Cài APK</a>
+        <a href="#faq" class="hover:text-primary transition-colors">FAQ</a>
       </nav>
 
-      <!-- CTA Buttons -->
+      <!-- CTA + Mobile Menu -->
       <div class="flex items-center gap-3">
-        <button data-download-trigger class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-ocean text-white text-sm font-bold shadow-md hover:bg-ocean/90 hover:-translate-y-0.5 transition-all cursor-pointer">
-          <svg class="w-4 h-4 text-pastelorange" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+        <button data-download-trigger class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white text-sm font-heading font-bold shadow-pill hover:bg-primary/90 hover:-translate-y-0.5 transition-all cursor-pointer">
+          <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
           <span>Tải APK</span>
         </button>
 
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2 rounded-xl border border-ocean/15 text-ocean hover:bg-butter/40">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2 rounded-xl bg-white shadow-card text-primary hover:bg-highlight">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-ocean/10 bg-cream px-4 py-4 space-y-2 text-sm font-semibold text-slate-700">
-      <a href="#van-de" class="block py-2 px-3 rounded-lg hover:bg-butter/50 hover:text-ocean">Giải pháp</a>
-      <a href="#linh-vat" class="block py-2 px-3 rounded-lg hover:bg-butter/50 hover:text-ocean">Lumi &amp; Aeri</a>
-      <a href="#tinh-nang" class="block py-2 px-3 rounded-lg hover:bg-butter/50 hover:text-ocean">Tính năng</a>
-      <a href="#bang-gia" class="block py-2 px-3 rounded-lg hover:bg-butter/50 hover:text-ocean">Gói dịch vụ</a>
-      <a href="#huong-dan-cai" class="block py-2 px-3 rounded-lg hover:bg-butter/50 hover:text-ocean">Hướng dẫn cài APK</a>
-      <a href="#faq" class="block py-2 px-3 rounded-lg hover:bg-butter/50 hover:text-ocean">FAQ</a>
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-primary/10 bg-white px-4 py-4 space-y-1.5 text-sm font-bold text-primary shadow-card">
+      <a href="#van-de" class="block py-2.5 px-3 rounded-xl hover:bg-canvas">Giải pháp</a>
+      <a href="#linh-vat" class="block py-2.5 px-3 rounded-xl hover:bg-canvas">Linh vật Lumi</a>
+      <a href="#tinh-nang" class="block py-2.5 px-3 rounded-xl hover:bg-canvas">Tính năng</a>
+      <a href="#bang-gia" class="block py-2.5 px-3 rounded-xl hover:bg-canvas">Gói dịch vụ</a>
+      <a href="#huong-dan-cai" class="block py-2.5 px-3 rounded-xl hover:bg-canvas">Hướng dẫn cài APK</a>
+      <a href="#faq" class="block py-2.5 px-3 rounded-xl hover:bg-canvas">FAQ</a>
     </div>
   </header>
 
   <!-- ==================== HERO SECTION ==================== -->
-  <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
-    <!-- Decorative Blobs -->
-    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-skybrand/25 blur-3xl"></div>
-    <div class="pointer-events-none absolute top-40 -left-24 w-80 h-80 rounded-full bg-butter/60 blur-3xl"></div>
+  <section class="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24">
+    <!-- Subtle Atmospheric Gradients -->
+    <div class="pointer-events-none absolute -top-28 right-0 w-[460px] h-[460px] rounded-full bg-secondary/25 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-24 w-96 h-96 rounded-full bg-highlight blur-3xl"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <!-- Left Content -->
-        <div class="lg:col-span-7 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-butter/80 border border-pastelorange/40 text-ocean text-xs sm:text-sm font-bold mb-6">
-            <span class="w-2 h-2 rounded-full bg-pastelorange animate-pulse"></span>
-            <span>Dành cho Gen Z &amp; Hội bạn thích du lịch tự túc</span>
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Left Copy & Download CTA -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white shadow-card text-primary text-xs sm:text-sm font-extrabold mb-6">
+            <img src="src/assets/app-icon-dark.png" alt="App Icon" class="w-5 h-5 rounded-md" />
+            <span>Ứng dụng du lịch AI dành cho Gen Z tự túc</span>
           </div>
 
-          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] leading-[1.15] text-ocean tracking-tight">
-            Biến cảm hứng du lịch thành
+          <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[50px] leading-[1.15] text-primary tracking-tight">
+            Lên kèo du lịch cùng hội bạn,
             <span class="relative inline-block">
-              <span class="relative z-10 text-ocean">lịch trình khả thi</span>
-              <span class="absolute bottom-1 left-0 w-full h-3.5 bg-pastelorange/55 -z-0 rounded-sm"></span>
+              <span class="relative z-10">gọn trong 1 chạm</span>
+              <span class="absolute bottom-1 left-0 w-full h-3.5 bg-accent/45 -z-0 rounded-md"></span>
             </span>
-            cùng hội bạn
           </h1>
 
-          <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            Không còn cảnh lưu 100 link TikTok rồi cãi nhau không biết đi đâu. <strong class="text-ocean">TravAIy</strong> dùng AI tạo lịch trình theo <strong>ngân sách &amp; sở thích</strong>, cho cả nhóm <strong>bình chọn</strong> và tự động điều chỉnh khi thời tiết thay đổi.
+          <p class="mt-5 text-base sm:text-lg text-mutedtext max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Không còn cảnh gửi hàng chục link TikTok rồi “bể kèo”. <strong class="text-primary">TravAIy</strong> giúp bạn tạo lịch trình AI theo <strong>ngân sách &amp; sở thích</strong>, <strong>bình chọn nhóm</strong>, chia tiền minh bạch và thích nghi tức thì khi thời tiết thay đổi.
           </p>
 
-          <!-- Download Action Row -->
+          <!-- Primary & Secondary Pill CTAs -->
           <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-            <button data-download-trigger class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-ocean text-white font-bold text-base shadow-soft hover:bg-ocean/95 hover:-translate-y-0.5 transition-all cursor-pointer group">
-              <span class="w-9 h-9 rounded-xl bg-pastelorange text-ocean flex items-center justify-center group-hover:scale-105 transition-transform">
+            <button data-download-trigger class="w-full sm:w-auto inline-flex items-center justify-center gap-3.5 px-7 py-3.5 rounded-full bg-primary text-white font-heading font-bold shadow-pill hover:bg-primary/95 hover:-translate-y-0.5 transition-all cursor-pointer group">
+              <span class="w-9 h-9 rounded-full bg-accent text-primary flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
               </span>
               <span class="text-left">
-                <span class="block leading-none">Tải APK cho Android</span>
-                <span class="block text-[11px] font-medium text-skybrand mt-1" data-apk-meta>v1.0.0 • ~32 MB • Android 8.0+</span>
+                <span class="block text-base leading-tight">Tải APK cho Android</span>
+                <span class="block text-[11px] font-semibold text-secondary mt-0.5" data-apk-meta>v1.0.0 • ~32 MB • Android 8.0+</span>
               </span>
             </button>
 
-            <a href="#huong-dan-cai" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white border-2 border-ocean/15 text-ocean font-bold text-base hover:border-ocean/40 hover:bg-butter/30 transition-all">
+            <a href="#huong-dan-cai" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white text-primary font-heading font-bold text-sm sm:text-base shadow-card hover:bg-highlight transition-all">
               <span>Hướng dẫn cài APK</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </a>
           </div>
 
-          <!-- QR Card for Desktop Users -->
-          <div class="mt-8 inline-flex items-center gap-4 p-3.5 pr-5 rounded-2xl bg-white border border-ocean/10 shadow-card text-left">
-            <div id="hero-qr-box" class="w-16 h-16 rounded-xl bg-butter/40 border border-ocean/10 flex items-center justify-center overflow-hidden shrink-0">
-              <!-- Populated by JS QR generator -->
-            </div>
+          <!-- QR Download Card -->
+          <div class="mt-8 inline-flex items-center gap-4 p-3.5 pr-6 rounded-[20px] bg-white shadow-card text-left max-w-md">
+            <div id="hero-qr-box" class="w-16 h-16 rounded-2xl bg-canvas border border-primary/10 flex items-center justify-center overflow-hidden shrink-0"></div>
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-ocean">Đang xem trên máy tính?</p>
-              <p class="text-sm text-slate-600 mt-0.5">Quét mã QR bằng điện thoại Android để tải thẳng file <code class="px-1.5 py-0.5 rounded bg-slate-100 text-ocean font-semibold text-xs">.apk</code></p>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-primary">Đang xem trên máy tính?</p>
+              <p class="text-xs sm:text-sm text-mutedtext mt-0.5 leading-snug">Quét mã QR bằng camera điện thoại Android để tải thẳng file <code class="px-1.5 py-0.5 rounded bg-canvas text-primary font-bold text-xs">.apk</code></p>
             </div>
           </div>
         </div>
 
-        <!-- Right Visual: Interactive Phone Mockup + Mascots -->
-        <div class="lg:col-span-5 flex justify-center relative py-6">
-          <!-- Floating Lumi Badge -->
-          <div class="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white shadow-soft border border-pastelorange/40 absolute left-0 xl:-left-8 top-0 z-20 animate-float">
-            <span class="text-2xl">⭐</span>
-            <div>
-              <p class="text-xs font-extrabold text-ocean">Lumi gợi ý</p>
-              <p class="text-[11px] text-slate-500">“Đà Lạt 3N2Đ dưới 2.5tr nhé!”</p>
-            </div>
-          </div>
-
-          <!-- Floating Aeri Badge -->
-          <div class="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white shadow-soft border border-skybrand/50 absolute right-0 xl:-right-8 bottom-0 z-20 animate-float-delayed">
-            <span class="text-2xl">☁️</span>
-            <div>
-              <p class="text-xs font-extrabold text-ocean">Aeri đồng hành</p>
-              <p class="text-[11px] text-slate-500">“Chiều nay mưa, đổi sang cafe nha!”</p>
-            </div>
-          </div>
-
-          <!-- Phone Frame -->
-          <div class="w-[300px] sm:w-[320px] rounded-[42px] bg-ocean p-3 shadow-2xl border-4 border-ocean/90 relative z-10">
-            <div class="w-24 h-5 bg-ocean rounded-b-2xl mx-auto absolute top-3 left-1/2 -translate-x-1/2 z-20"></div>
-            <div class="bg-cream rounded-[32px] overflow-hidden min-h-[560px] flex flex-col">
-              <!-- App Top Bar -->
-              <div class="bg-gradient-to-br from-ocean to-[#1B2CB8] text-white p-5 pt-8">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <p class="text-[11px] text-skybrand font-medium">Chuyến đi sắp tới</p>
-                    <h3 class="font-display font-bold text-lg">Đà Lạt cùng Hội Bạn 🌲</h3>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-full bg-pastelorange text-ocean text-[11px] font-extrabold">3N2Đ</span>
-                </div>
-                <div class="mt-3 flex items-center gap-2 text-[11px] text-white/90">
-                  <span class="px-2 py-0.5 rounded-md bg-white/15">💰 2.500.000đ/người</span>
-                  <span class="px-2 py-0.5 rounded-md bg-white/15">👥 4 thành viên</span>
-                </div>
+        <!-- Right Visual: Real App Mockup + Real 3D Mascots (Cleanly Positioned, Zero Overlap) -->
+        <div class="lg:col-span-6 flex items-center justify-center relative">
+          <div class="relative flex items-center justify-center">
+            <!-- Left Mascot (Desktop only, outside phone) -->
+            <div class="hidden xl:flex flex-col items-center absolute -left-32 bottom-10 z-20 animate-float">
+              <img src="src/assets/mascot-suitcase.png" alt="Lumi kéo vali" class="w-36 h-36 object-contain drop-shadow-xl" />
+              <div class="mt-1 px-3 py-1.5 rounded-2xl bg-white shadow-card text-[11px] font-extrabold text-primary whitespace-nowrap">
+                ⭐ Sẵn sàng lên đường!
               </div>
+            </div>
 
-              <!-- App Body Mockup -->
-              <div class="p-4 space-y-3 flex-1">
-                <div class="p-3 rounded-2xl bg-butter/60 border border-pastelorange/30 flex items-start gap-2.5">
-                  <span class="text-lg">⭐</span>
-                  <p class="text-xs text-ocean leading-snug"><strong>Lumi AI:</strong> Đã sắp xếp 9 điểm ăn chơi tối ưu đường đi &amp; đúng ngân sách của nhóm!</p>
-                </div>
+            <!-- Phone Frame matching TravAIy Prototype UI -->
+            <div class="w-[305px] sm:w-[325px] rounded-[44px] bg-primary p-3 shadow-elevated relative z-10">
+              <!-- Dynamic Island / Notch -->
+              <div class="w-24 h-5 bg-primary rounded-b-2xl mx-auto absolute top-3 left-1/2 -translate-x-1/2 z-30"></div>
 
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 pt-1">Ngày 1 • Khám phá &amp; Chill</p>
-
-                <!-- Timeline Card 1 -->
-                <div class="p-3 rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-between">
-                  <div>
-                    <span class="text-[10px] font-bold text-pastelorange">08:30 • Ăn sáng</span>
-                    <p class="text-xs font-bold text-ocean">Bánh căn Lệ Yersin</p>
-                    <p class="text-[11px] text-slate-500">~45k/người • Cách 1.2km</p>
+              <div class="bg-canvas rounded-[34px] overflow-hidden min-h-[580px] flex flex-col">
+                <!-- App Hero Banner using real dalat-cabin.jpg -->
+                <div class="relative h-44 w-full overflow-hidden">
+                  <img src="src/assets/dalat-cabin.jpg" alt="Đà Lạt" class="w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent"></div>
+                  <div class="absolute top-7 left-4 right-4 flex items-center justify-between text-white">
+                    <span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-bold">📍 Đà Lạt, Lâm Đồng</span>
+                    <span class="px-2.5 py-1 rounded-full bg-accent text-primary text-[10px] font-extrabold">3N2Đ</span>
                   </div>
-                  <span class="px-2 py-1 rounded-lg bg-skybrand/20 text-ocean text-[10px] font-bold">👍 4/4 vote</span>
-                </div>
-
-                <!-- Timeline Card 2 -->
-                <div class="p-3 rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-between">
-                  <div>
-                    <span class="text-[10px] font-bold text-skybrand">14:00 • Check-in</span>
-                    <p class="text-xs font-bold text-ocean">Đồi Chè Cầu Đất</p>
-                    <p class="text-[11px] text-slate-500">Miễn phí • Trời nắng đẹp</p>
-                  </div>
-                  <span class="px-2 py-1 rounded-lg bg-butter text-ocean text-[10px] font-bold">Đã chốt</span>
-                </div>
-
-                <!-- Aeri Weather Alert -->
-                <div class="p-3 rounded-2xl bg-skybrand/20 border border-skybrand/40 flex items-start gap-2.5">
-                  <span class="text-lg">☁️</span>
-                  <div>
-                    <p class="text-xs font-bold text-ocean">Aeri cảnh báo thời tiết</p>
-                    <p class="text-[11px] text-slate-600 mt-0.5">16:30 có mưa nhẹ, đổi điểm ngoài trời sang <em>Tiệm Cafe Túi Mơ To</em>?</p>
-                    <div class="mt-2 flex gap-2">
-                      <span class="px-2.5 py-1 rounded-lg bg-ocean text-white text-[10px] font-bold">Đổi lịch</span>
-                      <span class="px-2.5 py-1 rounded-lg bg-white text-slate-600 text-[10px] font-semibold">Giữ nguyên</span>
+                  <div class="absolute bottom-3.5 left-4 right-4 text-white">
+                    <h3 class="font-heading font-extrabold text-lg leading-tight">Đà Lạt cùng Hội Bạn</h3>
+                    <div class="mt-1.5 flex items-center gap-2 text-[11px] text-white/90 font-semibold">
+                      <span class="px-2 py-0.5 rounded-full bg-white/15">💰 2.500.000đ</span>
+                      <span class="px-2 py-0.5 rounded-full bg-white/15">👥 4 thành viên</span>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- App Bottom Bar -->
-              <div class="border-t border-slate-100 bg-white px-5 py-3 flex justify-between text-[10px] font-semibold text-slate-400">
-                <span class="text-ocean font-bold">📅 Lịch trình</span>
-                <span>🧭 Khám phá</span>
-                <span>💸 Chi phí</span>
-                <span>📸 Recap</span>
+                <!-- App Body Cards -->
+                <div class="p-3.5 space-y-2.5 flex-1">
+                  <!-- Lumi AI Suggestion Banner -->
+                  <div class="p-3 rounded-[18px] bg-highlight flex items-center gap-2.5 shadow-sm">
+                    <img src="src/assets/mascot-waving.png" alt="Lumi" class="w-10 h-10 object-contain shrink-0" />
+                    <p class="text-[11px] text-primary leading-snug font-semibold">
+                      <strong>Lumi AI:</strong> Đã tối ưu 9 điểm ăn chơi vừa túi tiền &amp; ít kẹt xe nhất!
+                    </p>
+                  </div>
+
+                  <div class="flex items-center justify-between pt-1 px-1">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-mutedtext">Ngày 1 • Lịch trình</span>
+                    <span class="text-[11px] font-bold text-accent">Vote nhóm</span>
+                  </div>
+
+                  <!-- Activity Card 1 -->
+                  <div class="p-3 rounded-[18px] bg-white shadow-sm flex items-center justify-between">
+                    <div>
+                      <span class="text-[10px] font-extrabold text-accent">08:30 • Ăn sáng</span>
+                      <p class="text-xs font-extrabold text-primary">Bánh căn Lệ Yersin</p>
+                      <p class="text-[11px] text-mutedtext">~45k/người • 1.2 km</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-secondary/25 text-primary text-[10px] font-extrabold">👍 4/4</span>
+                  </div>
+
+                  <!-- Activity Card 2 -->
+                  <div class="p-3 rounded-[18px] bg-white shadow-sm flex items-center justify-between">
+                    <div>
+                      <span class="text-[10px] font-extrabold text-primary/70">14:00 • Check-in</span>
+                      <p class="text-xs font-extrabold text-primary">Đồi Chè Cầu Đất</p>
+                      <p class="text-[11px] text-mutedtext">Miễn phí • Nắng đẹp 22°C</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-highlight text-primary text-[10px] font-extrabold">Đã chốt</span>
+                  </div>
+
+                  <!-- Adaptive Weather Card -->
+                  <div class="p-3 rounded-[18px] bg-white border-l-4 border-secondary shadow-sm">
+                    <p class="text-[11px] font-extrabold text-primary">☁️ Gợi ý thời tiết 16:30</p>
+                    <p class="text-[11px] text-mutedtext mt-0.5">Có mưa nhẹ, đổi sang <em>Cafe Túi Mơ To</em>?</p>
+                    <div class="mt-2 flex gap-2">
+                      <span class="px-3 py-1 rounded-full bg-primary text-white text-[10px] font-bold">Đổi lịch</span>
+                      <span class="px-3 py-1 rounded-full bg-canvas text-mutedtext text-[10px] font-bold">Giữ nguyên</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- App Bottom Navigation -->
+                <div class="bg-white border-t border-primary/5 px-4 py-3 flex justify-between text-[10px] font-bold text-mutedtext">
+                  <span class="text-primary font-extrabold">📅 Lịch trình</span>
+                  <span>🧭 Khám phá</span>
+                  <span>💸 Chi phí</span>
+                  <span>📸 Recap</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Mascot (Desktop only, outside phone) -->
+            <div class="hidden xl:flex flex-col items-center absolute -right-28 top-12 z-20 animate-float-delayed">
+              <img src="src/assets/mascot-camera.png" alt="Lumi chụp ảnh" class="w-32 h-32 object-contain drop-shadow-xl" />
+              <div class="mt-1 px-3 py-1.5 rounded-2xl bg-white shadow-card text-[11px] font-extrabold text-primary whitespace-nowrap">
+                📸 Lưu Recap cực xịn!
               </div>
             </div>
           </div>
@@ -248,39 +247,39 @@
     </div>
   </section>
 
-  <!-- ==================== PROBLEM & STATS SECTION ==================== -->
-  <section id="van-de" class="py-14 bg-ocean text-white">
+  <!-- ==================== PROBLEM & INSIGHT SECTION ==================== -->
+  <section id="van-de" class="py-16 bg-primary text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-10">
-        <span class="text-xs font-bold uppercase tracking-widest text-pastelorange">Thực tế du lịch tự túc</span>
-        <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-accent">Nghiên cứu hành vi du lịch tự túc</span>
+        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl mt-2">
           Vì sao lên kèo đi chơi với hội bạn thường… “bể kèo”?
         </h2>
-        <p class="text-sm sm:text-base text-skybrand mt-2">
-          Khảo sát thực tế trên nhóm bạn trẻ Việt Nam cho thấy thông tin du lịch đang bị phân tán giữa TikTok, Google Maps và hàng chục group review.
+        <p class="text-sm sm:text-base text-secondary mt-2">
+          Dữ liệu khảo sát thực tế cho thấy thông tin du lịch đang bị phân tán giữa TikTok, Google Maps và hàng chục group review.
         </p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="p-6 rounded-3xl bg-white/10 border border-white/15 backdrop-blur-sm">
-          <p class="font-display font-extrabold text-4xl text-pastelorange">80,5%</p>
-          <p class="text-sm font-semibold mt-2">Đi cùng người yêu, bạn bè hoặc nhóm nhỏ</p>
-          <p class="text-xs text-skybrand mt-1">Nhu cầu phối hợp lịch trình chung cực kỳ lớn.</p>
+        <div class="p-6 rounded-[20px] bg-white/10 border border-white/10">
+          <p class="font-heading font-extrabold text-4xl text-accent">80,5%</p>
+          <p class="text-sm font-bold mt-2">Đi cùng người yêu, bạn bè hoặc nhóm nhỏ</p>
+          <p class="text-xs text-secondary mt-1">Nhu cầu phối hợp lịch trình chung cực kỳ lớn.</p>
         </div>
-        <div class="p-6 rounded-3xl bg-white/10 border border-white/15 backdrop-blur-sm">
-          <p class="font-display font-extrabold text-4xl text-butter">57,8%</p>
-          <p class="text-sm font-semibold mt-2">Khó thống nhất điểm đến</p>
-          <p class="text-xs text-skybrand mt-1">Mỗi người một sở thích, gửi link qua lại dễ trôi tin nhắn.</p>
+        <div class="p-6 rounded-[20px] bg-white/10 border border-white/10">
+          <p class="font-heading font-extrabold text-4xl text-highlight">57,8%</p>
+          <p class="text-sm font-bold mt-2">Khó thống nhất điểm đến</p>
+          <p class="text-xs text-secondary mt-1">Mỗi người một sở thích, gửi link qua lại dễ trôi tin nhắn.</p>
         </div>
-        <div class="p-6 rounded-3xl bg-white/10 border border-white/15 backdrop-blur-sm">
-          <p class="font-display font-extrabold text-4xl text-skybrand">46,9%</p>
-          <p class="text-sm font-semibold mt-2">Khó thống nhất lịch trình chi tiết</p>
-          <p class="text-xs text-skybrand mt-1">Tốn hàng giờ sắp xếp giờ giấc, đường đi và chia tiền.</p>
+        <div class="p-6 rounded-[20px] bg-white/10 border border-white/10">
+          <p class="font-heading font-extrabold text-4xl text-secondary">46,9%</p>
+          <p class="text-sm font-bold mt-2">Khó thống nhất lịch trình chi tiết</p>
+          <p class="text-xs text-secondary mt-1">Tốn hàng giờ sắp xếp giờ giấc, đường đi và chia tiền.</p>
         </div>
-        <div class="p-6 rounded-3xl bg-white/10 border border-white/15 backdrop-blur-sm">
-          <p class="font-display font-extrabold text-4xl text-white">71%</p>
-          <p class="text-sm font-semibold mt-2">Muốn AI đề xuất lịch &amp; ưu đãi</p>
-          <p class="text-xs text-skybrand mt-1">Cần một công cụ gom đủ Khám phá → Lập lịch → Đồng hành.</p>
+        <div class="p-6 rounded-[20px] bg-white/10 border border-white/10">
+          <p class="font-heading font-extrabold text-4xl text-white">71%</p>
+          <p class="text-sm font-bold mt-2">Muốn AI đề xuất lịch &amp; ưu đãi</p>
+          <p class="text-xs text-secondary mt-1">Cần một ứng dụng gom đủ Khám phá → Lập lịch → Đồng hành.</p>
         </div>
       </div>
     </div>
@@ -290,82 +289,66 @@
   <section id="linh-vat" class="py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="inline-block px-3 py-1 rounded-full bg-butter text-ocean text-xs font-bold uppercase tracking-wider">Bộ đôi linh vật</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ocean mt-3">Gặp gỡ Lumi &amp; Aeri</h2>
-        <p class="text-slate-600 mt-3">Hai người bạn đồng hành nhân cách hóa hai giá trị cốt lõi của TravAIy: <strong>định hướng khám phá</strong> trước chuyến đi và <strong>thích nghi linh hoạt</strong> suốt hành trình.</p>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-highlight text-primary text-xs font-extrabold uppercase tracking-wider">Bộ đôi linh vật TravAIy</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-primary mt-3">Người bạn đồng hành Lumi &amp; Aeri</h2>
+        <p class="text-mutedtext mt-3">Hai giá trị cốt lõi được nhân cách hóa xuyên suốt trong ứng dụng: <strong>định hướng khám phá</strong> trước chuyến đi và <strong>thích nghi linh hoạt</strong> trên mọi chặng đường.</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-8">
         <!-- Lumi Card -->
-        <div class="rounded-3xl bg-gradient-to-br from-butter/70 via-white to-pastelorange/15 border-2 border-pastelorange/40 p-7 sm:p-9 shadow-card flex flex-col justify-between">
+        <div class="rounded-[24px] bg-white p-7 sm:p-9 shadow-card flex flex-col justify-between border-t-4 border-accent">
           <div>
-            <div class="flex items-center justify-between gap-4">
-              <div class="flex items-center gap-4">
-                <!-- Lumi SVG Mascot -->
-                <div class="w-16 h-16 rounded-2xl bg-pastelorange/25 border border-pastelorange flex items-center justify-center shrink-0">
-                  <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
-                    <path d="M24 4L29.5 16.2L42.8 17.8L32.9 26.8L35.6 40L24 33.4L12.4 40L15.1 26.8L5.2 17.8L18.5 16.2L24 4Z" fill="#F1B94C" stroke="#0A1680" stroke-width="2.5" stroke-linejoin="round"/>
-                    <circle cx="20" cy="22" r="1.8" fill="#0A1680"/>
-                    <circle cx="28" cy="22" r="1.8" fill="#0A1680"/>
-                    <path d="M21 26.5C22.2 28 25.8 28 27 26.5" stroke="#0A1680" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                </div>
-                <div>
-                  <span class="text-xs font-bold uppercase tracking-wider text-pastelorange">Trước chuyến đi</span>
-                  <h3 class="font-display font-extrabold text-2xl text-ocean">Lumi — Ngôi sao dẫn lối</h3>
-                </div>
+            <div class="flex items-center gap-5">
+              <div class="w-24 h-24 rounded-3xl bg-highlight flex items-center justify-center shrink-0 p-2">
+                <img src="src/assets/mascot-laptop-happy.png" alt="Lumi — Ngôi sao dẫn lối" class="w-full h-full object-contain" />
+              </div>
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-accent">Trước chuyến đi</span>
+                <h3 class="font-heading font-extrabold text-2xl text-primary mt-0.5">Lumi — Ngôi sao dẫn lối</h3>
               </div>
             </div>
 
-            <p class="mt-5 text-slate-700 leading-relaxed">
-              Thông minh, chủ động và đầy tò mò. Lumi giúp bạn trả lời câu hỏi <em>“Đi đâu? Ăn gì? Chơi gì hợp gu &amp; vừa túi tiền?”</em> mà không cần tìm kiếm rời rạc.
+            <p class="mt-5 text-mutedtext leading-relaxed">
+              Thông minh, chủ động và đầy tò mò. Lumi biến ý tưởng mơ hồ thành lịch trình cụ thể phù hợp với sở thích, thời gian và túi tiền của bạn.
             </p>
 
-            <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
-              <li class="flex items-center gap-2.5"><span class="text-pastelorange font-bold">✦</span> <strong>AI gợi ý địa điểm</strong> đúng gu &amp; ngân sách</li>
-              <li class="flex items-center gap-2.5"><span class="text-pastelorange font-bold">✦</span> <strong>AI lập lịch trình</strong> tối ưu thời gian di chuyển</li>
-              <li class="flex items-center gap-2.5"><span class="text-pastelorange font-bold">✦</span> <strong>Explore &amp; Travel Wishlist</strong> lưu mọi điểm muốn đến</li>
+            <ul class="mt-5 space-y-2.5 text-sm text-primary font-semibold">
+              <li class="flex items-center gap-2.5"><span class="text-accent font-extrabold">✦</span> AI gợi ý địa điểm ăn uống &amp; vui chơi đúng gu</li>
+              <li class="flex items-center gap-2.5"><span class="text-accent font-extrabold">✦</span> AI lập lịch trình tối ưu đường đi &amp; ngân sách</li>
+              <li class="flex items-center gap-2.5"><span class="text-accent font-extrabold">✦</span> Explore &amp; Travel Wishlist lưu mọi điểm muốn đến</li>
             </ul>
           </div>
 
-          <div class="mt-6 p-4 rounded-2xl bg-white/90 border border-pastelorange/30 text-sm text-ocean italic">
+          <div class="mt-6 p-4 rounded-2xl bg-highlight text-sm text-primary font-semibold italic">
             “Mình tìm thấy vài quán cực chill hợp gu bạn ở Đà Lạt nè — biến Wishlist thành lịch trình nhé!”
           </div>
         </div>
 
         <!-- Aeri Card -->
-        <div class="rounded-3xl bg-gradient-to-br from-skybrand/30 via-white to-skybrand/15 border-2 border-skybrand/50 p-7 sm:p-9 shadow-card flex flex-col justify-between">
+        <div class="rounded-[24px] bg-white p-7 sm:p-9 shadow-card flex flex-col justify-between border-t-4 border-secondary">
           <div>
-            <div class="flex items-center justify-between gap-4">
-              <div class="flex items-center gap-4">
-                <!-- Aeri SVG Mascot -->
-                <div class="w-16 h-16 rounded-2xl bg-skybrand/30 border border-skybrand flex items-center justify-center shrink-0">
-                  <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none">
-                    <path d="M13 35H35C39.4 35 43 31.4 43 27C43 22.9 39.9 19.5 35.9 19.1C34.8 13.4 29.8 9 23.8 9C17.2 9 11.8 14.4 11.8 21C11.8 21.3 11.8 21.6 11.8 21.9C8.2 22.8 5.5 26.1 5.5 30C5.5 32.8 7.7 35 10.5 35H13Z" fill="#93B2F8" stroke="#0A1680" stroke-width="2.5" stroke-linejoin="round"/>
-                    <circle cx="20" cy="23" r="1.8" fill="#0A1680"/>
-                    <circle cx="28" cy="23" r="1.8" fill="#0A1680"/>
-                    <path d="M21.5 27.5C22.8 28.8 25.2 28.8 26.5 27.5" stroke="#0A1680" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                </div>
-                <div>
-                  <span class="text-xs font-bold uppercase tracking-wider text-ocean/70">Trong suốt chuyến đi</span>
-                  <h3 class="font-display font-extrabold text-2xl text-ocean">Aeri — Đám mây đồng hành</h3>
-                </div>
+            <div class="flex items-center gap-5">
+              <div class="w-24 h-24 rounded-3xl bg-canvas flex items-center justify-center shrink-0 p-2">
+                <img src="src/assets/mascot-thinking.png" alt="Aeri — Đồng hành thích nghi" class="w-full h-full object-contain" />
+              </div>
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-secondary">Trong suốt chuyến đi</span>
+                <h3 class="font-heading font-extrabold text-2xl text-primary mt-0.5">Aeri — Đồng hành thích nghi</h3>
               </div>
             </div>
 
-            <p class="mt-5 text-slate-700 leading-relaxed">
-              Điềm tĩnh, chu đáo và linh hoạt. Chuyến đi hiếm khi diễn ra 100% như dự kiến — Aeri giúp cả nhóm phối hợp ăn ý và xoay sở tức thì khi có sự cố.
+            <p class="mt-5 text-mutedtext leading-relaxed">
+              Điềm tĩnh, chu đáo và linh hoạt. Khi thời tiết thay đổi, địa điểm đóng cửa hay nhóm chưa thống nhất được điểm đến, Aeri luôn có phương án dự phòng.
             </p>
 
-            <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
-              <li class="flex items-center gap-2.5"><span class="text-ocean font-bold">✦</span> <strong>Điều chỉnh lịch trình</strong> khi mưa gió, kẹt xe, đóng cửa</li>
-              <li class="flex items-center gap-2.5"><span class="text-ocean font-bold">✦</span> <strong>Lập kế hoạch nhóm</strong> với tính năng bình chọn (Vote)</li>
-              <li class="flex items-center gap-2.5"><span class="text-ocean font-bold">✦</span> <strong>Theo dõi &amp; chia chi phí</strong> rõ ràng cho cả nhóm</li>
+            <ul class="mt-5 space-y-2.5 text-sm text-primary font-semibold">
+              <li class="flex items-center gap-2.5"><span class="text-secondary font-extrabold">✦</span> Điều chỉnh lịch trình tức thì theo thời tiết &amp; giao thông</li>
+              <li class="flex items-center gap-2.5"><span class="text-secondary font-extrabold">✦</span> Không gian nhóm: thảo luận, bình chọn &amp; chốt kèo</li>
+              <li class="flex items-center gap-2.5"><span class="text-secondary font-extrabold">✦</span> Quản lý ví giấy tờ &amp; chia chi phí nhóm minh bạch</li>
             </ul>
           </div>
 
-          <div class="mt-6 p-4 rounded-2xl bg-white/90 border border-skybrand/40 text-sm text-ocean italic">
+          <div class="mt-6 p-4 rounded-2xl bg-canvas text-sm text-primary font-semibold italic">
             “Trời sắp mưa ở điểm tiếp theo rồi, mình gợi ý 2 quán trong nhà gần đây để bạn đổi lịch nhé!”
           </div>
         </div>
@@ -374,61 +357,61 @@
   </section>
 
   <!-- ==================== CORE FEATURES (INTERACTIVE TABS) ==================== -->
-  <section id="tinh-nang" class="py-16 sm:py-24 bg-butter/30 border-y border-ocean/10">
+  <section id="tinh-nang" class="py-16 sm:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="inline-block px-3 py-1 rounded-full bg-white border border-ocean/15 text-ocean text-xs font-bold uppercase tracking-wider">5 Tính năng cốt lõi</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ocean mt-3">Mọi thứ cho 1 chuyến đi, gói gọn trong 1 app</h2>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-canvas text-primary text-xs font-extrabold uppercase tracking-wider">Hệ sinh thái tính năng</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-primary mt-3">Mọi công cụ cho 1 chuyến đi hoàn hảo</h2>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-8 items-start">
         <!-- Left Feature Tabs -->
         <div class="lg:col-span-6 space-y-3" id="feature-tabs">
-          <button data-feature="0" class="feature-tab active w-full text-left p-5 rounded-2xl border-2 transition-all cursor-pointer">
+          <button data-feature="0" class="feature-tab active w-full text-left p-5 rounded-[20px] transition-all cursor-pointer">
             <div class="flex items-center justify-between">
-              <span class="font-display font-bold text-lg text-ocean">1. AI Cá nhân hóa lịch trình theo Ngân sách</span>
+              <span class="font-heading font-bold text-base sm:text-lg text-primary">1. AI Cá nhân hóa lịch trình theo Ngân sách</span>
               <span class="text-xl">✨</span>
             </div>
-            <p class="text-sm text-slate-600 mt-1.5">Nhập Điểm đến + Thời gian + Ngân sách + Sở thích — AI tự động tính toán ăn uống, di chuyển và điểm chơi vừa túi tiền.</p>
+            <p class="text-sm text-mutedtext mt-1.5">Nhập Điểm đến + Thời gian + Ngân sách + Sở thích — AI tự động tính toán lịch trình vừa túi tiền.</p>
           </button>
 
-          <button data-feature="1" class="feature-tab w-full text-left p-5 rounded-2xl border-2 transition-all cursor-pointer">
+          <button data-feature="1" class="feature-tab w-full text-left p-5 rounded-[20px] transition-all cursor-pointer">
             <div class="flex items-center justify-between">
-              <span class="font-display font-bold text-lg text-ocean">2. Lập kế hoạch nhóm &amp; Bình chọn (Vote)</span>
+              <span class="font-heading font-bold text-base sm:text-lg text-primary">2. Không gian nhóm, Chat &amp; Bình chọn (Vote)</span>
               <span class="text-xl">🗳️</span>
             </div>
-            <p class="text-sm text-slate-600 mt-1.5">Mời bạn bè vào chung chuyến đi, đề xuất địa điểm và vote trực tiếp. Chốt kèo nhanh chóng, không trôi tin nhắn.</p>
+            <p class="text-sm text-mutedtext mt-1.5">Mời bạn bè vào chung Group Space, đề xuất điểm đến và vote trực tiếp. Chốt kèo nhanh, không trôi tin nhắn.</p>
           </button>
 
-          <button data-feature="2" class="feature-tab w-full text-left p-5 rounded-2xl border-2 transition-all cursor-pointer">
+          <button data-feature="2" class="feature-tab w-full text-left p-5 rounded-[20px] transition-all cursor-pointer">
             <div class="flex items-center justify-between">
-              <span class="font-display font-bold text-lg text-ocean">3. Lịch trình thích nghi thời gian thực</span>
+              <span class="font-heading font-bold text-base sm:text-lg text-primary">3. Lịch trình thích nghi thời gian thực</span>
               <span class="text-xl">🌦️</span>
             </div>
-            <p class="text-sm text-slate-600 mt-1.5">Trời bất ngờ đổ mưa hay quán đóng cửa? TravAIy đề xuất ngay phương án thay thế hợp lý mà không phải xếp lại từ đầu.</p>
+            <p class="text-sm text-mutedtext mt-1.5">Trời bất ngờ đổ mưa hay quán đóng cửa? TravAIy đề xuất ngay phương án thay thế hợp lý chỉ với 1 chạm.</p>
           </button>
 
-          <button data-feature="3" class="feature-tab w-full text-left p-5 rounded-2xl border-2 transition-all cursor-pointer">
+          <button data-feature="3" class="feature-tab w-full text-left p-5 rounded-[20px] transition-all cursor-pointer">
             <div class="flex items-center justify-between">
-              <span class="font-display font-bold text-lg text-ocean">4. Khám phá Review thật &amp; Travel Wishlist</span>
+              <span class="font-heading font-bold text-base sm:text-lg text-primary">4. Khám phá Cộng đồng &amp; Travel Wishlist</span>
               <span class="text-xl">🧭</span>
             </div>
-            <p class="text-sm text-slate-600 mt-1.5">Tham khảo đánh giá thực tế từ cộng đồng du lịch tự túc và lưu ngay địa điểm ưng ý vào Wishlist cá nhân.</p>
+            <p class="text-sm text-mutedtext mt-1.5">Xem đánh giá thực tế từ cộng đồng du lịch tự túc và lưu ngay địa điểm ưng ý vào Wishlist cá nhân.</p>
           </button>
 
-          <button data-feature="4" class="feature-tab w-full text-left p-5 rounded-2xl border-2 transition-all cursor-pointer">
+          <button data-feature="4" class="feature-tab w-full text-left p-5 rounded-[20px] transition-all cursor-pointer">
             <div class="flex items-center justify-between">
-              <span class="font-display font-bold text-lg text-ocean">5. Quản lý chi phí &amp; Trip Recap</span>
+              <span class="font-heading font-bold text-base sm:text-lg text-primary">5. Chia tiền nhóm, Ví giấy tờ &amp; Trip Recap</span>
               <span class="text-xl">💸</span>
             </div>
-            <p class="text-sm text-slate-600 mt-1.5">Theo dõi chi tiêu cá nhân/nhóm minh bạch ngay trong chuyến đi và xuất bản tổng kết kỷ niệm đẹp mắt khi về.</p>
+            <p class="text-sm text-mutedtext mt-1.5">Lưu vé/giấy tờ trong Travel Wallet, chia tiền nhóm sòng phẳng và xuất ảnh Trip Recap / Photobooth cực xịn.</p>
           </button>
         </div>
 
         <!-- Right Interactive Preview Box -->
         <div class="lg:col-span-6">
-          <div id="feature-preview" class="rounded-3xl bg-white border-2 border-ocean/10 p-6 sm:p-8 shadow-soft min-h-[420px] flex flex-col justify-between">
-            <!-- Dynamically updated by app.js -->
+          <div id="feature-preview" class="rounded-[24px] bg-canvas p-6 sm:p-8 shadow-card min-h-[440px] flex flex-col justify-between">
+            <!-- Dynamically updated by src/app.js -->
           </div>
         </div>
       </div>
@@ -436,56 +419,56 @@
   </section>
 
   <!-- ==================== FREEMIUM PRICING ==================== -->
-  <section id="bang-gia" class="py-16 sm:py-24">
+  <section id="bang-gia" class="py-16 sm:py-24 bg-canvas">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="inline-block px-3 py-1 rounded-full bg-butter text-ocean text-xs font-bold uppercase tracking-wider">Mô hình Freemium</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ocean mt-3">Trải nghiệm miễn phí, nâng cấp khi cần</h2>
-        <p class="text-slate-600 mt-2">Bắt đầu lập lịch trình cùng hội bạn hoàn toàn miễn phí ngay sau khi cài APK.</p>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-highlight text-primary text-xs font-extrabold uppercase tracking-wider">Mô hình Freemium</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-primary mt-3">Trải nghiệm miễn phí, nâng cấp khi cần</h2>
+        <p class="text-mutedtext mt-2">Bắt đầu lập lịch trình cùng hội bạn hoàn toàn miễn phí ngay sau khi cài APK.</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-8 items-stretch">
         <!-- Free Plan -->
-        <div class="rounded-3xl bg-white border-2 border-ocean/10 p-8 shadow-card flex flex-col justify-between">
+        <div class="rounded-[24px] bg-white p-8 shadow-card flex flex-col justify-between">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Gói Cơ Bản</span>
-            <h3 class="font-display font-extrabold text-2xl text-ocean mt-1">Free</h3>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-mutedtext">Gói Cơ Bản</span>
+            <h3 class="font-heading font-extrabold text-2xl text-primary mt-1">Free</h3>
             <div class="mt-4 flex items-baseline gap-1">
-              <span class="font-display font-extrabold text-4xl text-ocean">0đ</span>
-              <span class="text-sm text-slate-500">/ mãi mãi</span>
+              <span class="font-heading font-extrabold text-4xl text-primary">0đ</span>
+              <span class="text-sm text-mutedtext">/ mãi mãi</span>
             </div>
-            <p class="text-sm text-slate-600 mt-3">Đầy đủ công cụ cốt lõi để bạn và nhóm bạn lên kế hoạch cho chuyến đi tiếp theo.</p>
-            <ul class="mt-6 space-y-3 text-sm text-slate-700">
-              <li class="flex items-center gap-2.5"><span class="text-emerald-600 font-bold">✓</span> Tạo lịch trình AI cơ bản</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-600 font-bold">✓</span> Chia sẻ &amp; bình chọn lịch trình nhóm</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-600 font-bold">✓</span> Khám phá địa điểm &amp; lưu Travel Wishlist</li>
-              <li class="flex items-center gap-2.5"><span class="text-emerald-600 font-bold">✓</span> Quản lý chuyến đi &amp; ghi chép chi tiêu</li>
+            <p class="text-sm text-mutedtext mt-3">Đầy đủ công cụ cốt lõi để bạn và nhóm bạn lên kế hoạch cho chuyến đi tiếp theo.</p>
+            <ul class="mt-6 space-y-3 text-sm text-primary font-semibold">
+              <li class="flex items-center gap-2.5"><span class="text-emerald-600 font-extrabold">✓</span> Tạo lịch trình AI cơ bản</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-600 font-extrabold">✓</span> Chia sẻ &amp; bình chọn lịch trình nhóm</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-600 font-extrabold">✓</span> Khám phá địa điểm &amp; lưu Travel Wishlist</li>
+              <li class="flex items-center gap-2.5"><span class="text-emerald-600 font-extrabold">✓</span> Quản lý chuyến đi &amp; chia tiền nhóm</li>
             </ul>
           </div>
-          <button data-download-trigger class="mt-8 w-full py-3.5 rounded-2xl border-2 border-ocean text-ocean font-bold hover:bg-ocean hover:text-white transition-colors cursor-pointer">
+          <button data-download-trigger class="mt-8 w-full py-3.5 rounded-full border-2 border-primary text-primary font-heading font-bold hover:bg-primary hover:text-white transition-colors cursor-pointer">
             Tải APK dùng miễn phí
           </button>
         </div>
 
         <!-- Premium Plan -->
-        <div class="rounded-3xl bg-ocean text-white p-8 shadow-soft relative overflow-hidden flex flex-col justify-between">
-          <div class="absolute top-5 right-5 px-3 py-1 rounded-full bg-pastelorange text-ocean text-xs font-extrabold">Thử nghiệm</div>
+        <div class="rounded-[24px] bg-primary text-white p-8 shadow-elevated relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute top-5 right-5 px-3 py-1 rounded-full bg-accent text-primary text-xs font-extrabold">Thử nghiệm</div>
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-skybrand">Gói Nâng Cao</span>
-            <h3 class="font-display font-extrabold text-2xl mt-1">Premium</h3>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-secondary">Gói Nâng Cao</span>
+            <h3 class="font-heading font-extrabold text-2xl mt-1">Premium</h3>
             <div class="mt-4 flex items-baseline gap-1">
-              <span class="font-display font-extrabold text-4xl text-butter">49.000đ</span>
-              <span class="text-sm text-skybrand">/ tháng hoặc chuyến đi</span>
+              <span class="font-heading font-extrabold text-4xl text-highlight">49.000đ</span>
+              <span class="text-sm text-secondary">/ tháng hoặc chuyến đi</span>
             </div>
-            <p class="text-sm text-skybrand mt-3">Dành cho người đi du lịch thường xuyên muốn tối ưu lịch trình chuyên sâu bằng AI.</p>
-            <ul class="mt-6 space-y-3 text-sm text-white/90">
-              <li class="flex items-center gap-2.5"><span class="text-pastelorange font-bold">✓</span> Mọi tính năng của gói Free</li>
-              <li class="flex items-center gap-2.5"><span class="text-pastelorange font-bold">✓</span> Cá nhân hóa AI nâng cao &amp; không giới hạn phương án</li>
-              <li class="flex items-center gap-2.5"><span class="text-pastelorange font-bold">✓</span> Tự động điều chỉnh lịch trình theo thời tiết real-time</li>
-              <li class="flex items-center gap-2.5"><span class="text-pastelorange font-bold">✓</span> Xuất Trip Recap &amp; Photobooth kỷ niệm chất lượng cao</li>
+            <p class="text-sm text-secondary mt-3">Dành cho người đi du lịch thường xuyên muốn tối ưu lịch trình chuyên sâu bằng AI.</p>
+            <ul class="mt-6 space-y-3 text-sm text-white/95 font-semibold">
+              <li class="flex items-center gap-2.5"><span class="text-accent font-extrabold">✓</span> Mọi tính năng của gói Free</li>
+              <li class="flex items-center gap-2.5"><span class="text-accent font-extrabold">✓</span> Cá nhân hóa AI nâng cao &amp; không giới hạn phương án</li>
+              <li class="flex items-center gap-2.5"><span class="text-accent font-extrabold">✓</span> Tự động điều chỉnh lịch trình theo thời tiết real-time</li>
+              <li class="flex items-center gap-2.5"><span class="text-accent font-extrabold">✓</span> Xuất Trip Recap &amp; Photobooth kỷ niệm chất lượng cao</li>
             </ul>
           </div>
-          <button data-download-trigger class="mt-8 w-full py-3.5 rounded-2xl bg-pastelorange text-ocean font-extrabold hover:bg-butter transition-colors cursor-pointer">
+          <button data-download-trigger class="mt-8 w-full py-3.5 rounded-full bg-accent text-primary font-heading font-extrabold hover:bg-highlight transition-colors cursor-pointer">
             Tải app để trải nghiệm
           </button>
         </div>
@@ -494,41 +477,44 @@
   </section>
 
   <!-- ==================== APK INSTALL GUIDE (3 STEPS) ==================== -->
-  <section id="huong-dan-cai" class="py-16 sm:py-24 bg-skybrand/15 border-y border-ocean/10">
+  <section id="huong-dan-cai" class="py-16 sm:py-24 bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="inline-block px-3 py-1 rounded-full bg-white border border-ocean/15 text-ocean text-xs font-bold uppercase tracking-wider">Dành cho Android</span>
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ocean mt-3">Cài đặt TravAIy APK chỉ trong 3 bước</h2>
-        <p class="text-slate-600 mt-2">Vì đây là phiên bản trải nghiệm trực tiếp (chưa phát hành trên CH Play), điện thoại sẽ hỏi xác nhận an toàn 1 lần duy nhất.</p>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-canvas text-primary text-xs font-extrabold uppercase tracking-wider">Dành cho Android</span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-primary mt-3">Cài đặt TravAIy APK chỉ trong 3 bước</h2>
+        <p class="text-mutedtext mt-2">Vì đây là phiên bản trải nghiệm trực tiếp (chưa phát hành trên CH Play), điện thoại sẽ hỏi xác nhận an toàn 1 lần duy nhất.</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="p-7 rounded-3xl bg-white border border-ocean/10 shadow-card">
-          <div class="w-11 h-11 rounded-2xl bg-butter text-ocean font-display font-extrabold text-lg flex items-center justify-center mb-4">1</div>
-          <h3 class="font-display font-bold text-lg text-ocean">Tải file APK về máy</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Bấm nút <strong>“Tải APK cho Android”</strong> hoặc quét mã QR. Nếu trình duyệt hỏi <em>“Tệp có thể gây hại”</em>, hãy chọn <strong>Vẫn tải xuống (Download anyway)</strong>.</p>
+        <div class="p-7 rounded-[20px] bg-canvas shadow-card">
+          <div class="w-11 h-11 rounded-2xl bg-highlight text-primary font-heading font-extrabold text-lg flex items-center justify-center mb-4">1</div>
+          <h3 class="font-heading font-bold text-lg text-primary">Tải file APK về máy</h3>
+          <p class="text-sm text-mutedtext mt-2 leading-relaxed">Bấm nút <strong>“Tải APK cho Android”</strong> hoặc quét mã QR. Nếu trình duyệt hỏi <em>“Tệp có thể gây hại”</em>, hãy chọn <strong>Vẫn tải xuống (Download anyway)</strong>.</p>
         </div>
 
-        <div class="p-7 rounded-3xl bg-white border border-ocean/10 shadow-card">
-          <div class="w-11 h-11 rounded-2xl bg-skybrand/35 text-ocean font-display font-extrabold text-lg flex items-center justify-center mb-4">2</div>
-          <h3 class="font-display font-bold text-lg text-ocean">Mở file vừa tải</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Nhấn vào thông báo tải xong trên thanh trạng thái, hoặc mở ứng dụng <strong>Tệp (Files) → Tải xuống (Downloads)</strong> và chạm vào file <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded text-ocean">TravAIy.apk</code>.</p>
+        <div class="p-7 rounded-[20px] bg-canvas shadow-card">
+          <div class="w-11 h-11 rounded-2xl bg-secondary/35 text-primary font-heading font-extrabold text-lg flex items-center justify-center mb-4">2</div>
+          <h3 class="font-heading font-bold text-lg text-primary">Mở file vừa tải</h3>
+          <p class="text-sm text-mutedtext mt-2 leading-relaxed">Nhấn vào thông báo tải xong trên thanh trạng thái, hoặc mở ứng dụng <strong>Tệp (Files) → Tải xuống</strong> và chạm vào file <code class="text-xs bg-white px-1.5 py-0.5 rounded text-primary font-bold">TravAIy.apk</code>.</p>
         </div>
 
-        <div class="p-7 rounded-3xl bg-white border border-ocean/10 shadow-card">
-          <div class="w-11 h-11 rounded-2xl bg-pastelorange/40 text-ocean font-display font-extrabold text-lg flex items-center justify-center mb-4">3</div>
-          <h3 class="font-display font-bold text-lg text-ocean">Cho phép &amp; Cài đặt</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Bật <strong>“Cho phép từ nguồn này”</strong> (Install unknown apps) cho trình duyệt Chrome/Files, sau đó bấm <strong>Cài đặt (Install)</strong> và mở TravAIy!</p>
+        <div class="p-7 rounded-[20px] bg-canvas shadow-card">
+          <div class="w-11 h-11 rounded-2xl bg-accent/35 text-primary font-heading font-extrabold text-lg flex items-center justify-center mb-4">3</div>
+          <h3 class="font-heading font-bold text-lg text-primary">Cho phép &amp; Cài đặt</h3>
+          <p class="text-sm text-mutedtext mt-2 leading-relaxed">Bật <strong>“Cho phép từ nguồn này”</strong> (Install unknown apps) cho trình duyệt Chrome/Files, sau đó bấm <strong>Cài đặt (Install)</strong> và mở TravAIy!</p>
         </div>
       </div>
 
-      <!-- Bottom CTA Banner -->
-      <div class="mt-12 p-7 sm:p-10 rounded-3xl bg-ocean text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-soft">
-        <div>
-          <h3 class="font-display font-extrabold text-2xl">Sẵn sàng lên lịch trình cùng Lumi &amp; Aeri?</h3>
-          <p class="text-sm text-skybrand mt-1">Cài đặt nhanh trong 30 giây — Hoàn toàn miễn phí cho chuyến đi sắp tới.</p>
+      <!-- Bottom CTA Banner with Real Mascot -->
+      <div class="mt-12 p-7 sm:p-10 rounded-[24px] bg-primary text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-elevated">
+        <div class="flex items-center gap-5">
+          <img src="src/assets/mascot-nonla.png" alt="Lumi nón lá" class="hidden sm:block w-20 h-20 object-contain shrink-0" />
+          <div>
+            <h3 class="font-heading font-extrabold text-2xl">Sẵn sàng lên lịch trình cùng Lumi?</h3>
+            <p class="text-sm text-secondary mt-1">Cài đặt nhanh trong 30 giây — Hoàn toàn miễn phí cho chuyến đi sắp tới.</p>
+          </div>
         </div>
-        <button data-download-trigger class="shrink-0 inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-pastelorange text-ocean font-extrabold text-base hover:bg-butter transition-colors cursor-pointer">
+        <button data-download-trigger class="shrink-0 inline-flex items-center gap-3 px-7 py-4 rounded-full bg-accent text-primary font-heading font-extrabold text-base hover:bg-highlight transition-colors cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
           <span>Tải TravAIy APK ngay</span>
         </button>
@@ -537,49 +523,49 @@
   </section>
 
   <!-- ==================== FAQ SECTION ==================== -->
-  <section id="faq" class="py-16 sm:py-20">
+  <section id="faq" class="py-16 sm:py-20 bg-canvas">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10">
-        <h2 class="font-display font-extrabold text-3xl text-ocean">Câu hỏi thường gặp</h2>
+        <h2 class="font-heading font-extrabold text-3xl text-primary">Câu hỏi thường gặp</h2>
       </div>
 
       <div class="space-y-3" id="faq-list">
-        <div class="faq-item rounded-2xl bg-white border border-ocean/10 overflow-hidden">
-          <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-ocean cursor-pointer">
+        <div class="faq-item rounded-[20px] bg-white shadow-card overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-primary cursor-pointer">
             <span>TravAIy có miễn phí hoàn toàn không?</span>
             <span class="faq-icon text-xl transition-transform">+</span>
           </button>
-          <div class="faq-content hidden px-6 pb-4 text-sm text-slate-600 leading-relaxed">
-            Có! Gói Free cho phép bạn trải nghiệm các tính năng cốt lõi như tạo lịch trình AI, lập kế hoạch nhóm, khám phá địa điểm và quản lý chi tiêu. Gói Premium (49.000đ) chỉ dành cho nhu cầu cá nhân hóa nâng cao.
+          <div class="faq-content hidden px-6 pb-4 text-sm text-mutedtext leading-relaxed">
+            Có! Gói Free cho phép bạn trải nghiệm các tính năng cốt lõi như tạo lịch trình AI, lập kế hoạch nhóm, khám phá địa điểm và chia tiền nhóm. Gói Premium (49.000đ) chỉ dành cho nhu cầu cá nhân hóa nâng cao.
           </div>
         </div>
 
-        <div class="faq-item rounded-2xl bg-white border border-ocean/10 overflow-hidden">
-          <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-ocean cursor-pointer">
+        <div class="faq-item rounded-[20px] bg-white shadow-card overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-primary cursor-pointer">
             <span>Hiện tại có bản cho iPhone (iOS) chưa?</span>
             <span class="faq-icon text-xl transition-transform">+</span>
           </button>
-          <div class="faq-content hidden px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+          <div class="faq-content hidden px-6 pb-4 text-sm text-mutedtext leading-relaxed">
             Trong giai đoạn thử nghiệm (Beta), nhóm phát hành bản cài đặt trực tiếp cho Android (APK) trước để thu thập phản hồi nhanh. Phiên bản iOS (TestFlight / App Store) đang được hoàn thiện và sẽ sớm ra mắt.
           </div>
         </div>
 
-        <div class="faq-item rounded-2xl bg-white border border-ocean/10 overflow-hidden">
-          <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-ocean cursor-pointer">
+        <div class="faq-item rounded-[20px] bg-white shadow-card overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-primary cursor-pointer">
             <span>Cài file APK ngoài Google Play có an toàn không?</span>
             <span class="faq-icon text-xl transition-transform">+</span>
           </button>
-          <div class="faq-content hidden px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+          <div class="faq-content hidden px-6 pb-4 text-sm text-mutedtext leading-relaxed">
             File APK được đóng gói chính thức từ đội ngũ phát triển TravAIy (dự án khởi nghiệp EXE101). Ứng dụng chỉ xin các quyền cơ bản phục vụ bản đồ và thông báo chuyến đi, cam kết bảo mật dữ liệu người dùng.
           </div>
         </div>
 
-        <div class="faq-item rounded-2xl bg-white border border-ocean/10 overflow-hidden">
-          <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-ocean cursor-pointer">
+        <div class="faq-item rounded-[20px] bg-white shadow-card overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-primary cursor-pointer">
             <span>Lịch trình AI tạo ra có chỉnh sửa lại được không?</span>
             <span class="faq-icon text-xl transition-transform">+</span>
           </button>
-          <div class="faq-content hidden px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+          <div class="faq-content hidden px-6 pb-4 text-sm text-mutedtext leading-relaxed">
             Hoàn toàn được! AI chỉ đóng vai trò gợi ý khung lịch trình khả thi nhất dựa trên thời gian và ngân sách. Bạn và nhóm bạn có thể thêm, bớt, đổi thứ tự hoặc vote lại địa điểm bất cứ lúc nào.
           </div>
         </div>
@@ -588,19 +574,21 @@
   </section>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-ocean text-white py-12 border-t border-white/10">
+  <footer class="bg-primary text-white py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
         <div class="lg:col-span-2">
-          <span class="font-display font-extrabold text-2xl">Trav<span class="text-pastelorange">AI</span>y</span>
-          <p class="text-sm text-skybrand mt-3 max-w-md leading-relaxed">
+          <div class="inline-flex items-center gap-2.5 bg-white px-3.5 py-2 rounded-2xl">
+            <img src="src/assets/logo-travaiy.png" alt="TravAIy" class="h-8 w-auto object-contain" />
+          </div>
+          <p class="text-sm text-secondary mt-3 max-w-md leading-relaxed">
             Ứng dụng lập kế hoạch du lịch bằng AI &amp; đồng hành nhóm thông minh dành cho giới trẻ Việt Nam.
           </p>
         </div>
 
         <div>
-          <h4 class="font-bold text-sm uppercase tracking-wider text-butter mb-3">Liên kết nhanh</h4>
-          <ul class="space-y-2 text-sm text-skybrand">
+          <h4 class="font-bold text-xs uppercase tracking-wider text-highlight mb-3">Liên kết nhanh</h4>
+          <ul class="space-y-2 text-sm text-secondary font-semibold">
             <li><a href="#linh-vat" class="hover:text-white">Lumi &amp; Aeri</a></li>
             <li><a href="#tinh-nang" class="hover:text-white">Tính năng cốt lõi</a></li>
             <li><a href="#bang-gia" class="hover:text-white">Gói Freemium</a></li>
@@ -609,49 +597,47 @@
         </div>
 
         <div>
-          <h4 class="font-bold text-sm uppercase tracking-wider text-butter mb-3">Hỗ trợ &amp; Minh bạch</h4>
-          <ul class="space-y-2 text-sm text-skybrand">
+          <h4 class="font-bold text-xs uppercase tracking-wider text-highlight mb-3">Hỗ trợ &amp; Minh bạch</h4>
+          <ul class="space-y-2 text-sm text-secondary font-semibold">
             <li>Email: <a href="mailto:support@travaiy.vn" class="hover:text-white">support@travaiy.vn</a></li>
-            <li><button id="open-privacy-modal" class="hover:text-white cursor-pointer">Chính sách bảo mật &amp; Giới hạn AI</button></li>
+            <li><button id="open-privacy-modal" class="hover:text-white cursor-pointer text-left">Chính sách bảo mật &amp; Giới hạn AI</button></li>
             <li>Kênh: TikTok • Instagram • Facebook</li>
           </ul>
         </div>
       </div>
 
-      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-skybrand">
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-secondary">
         <p>© 2026 TravAIy Team (EXE101). All rights reserved.</p>
-        <p>Made with ⭐ Lumi &amp; ☁️ Aeri</p>
+        <p>Đồng hành cùng ⭐ Lumi &amp; ☁️ Aeri</p>
       </div>
     </div>
   </footer>
 
   <!-- ==================== APK DOWNLOAD MODAL ==================== -->
-  <div id="apk-modal" role="dialog" aria-modal="true" aria-labelledby="apk-modal-title" class="hidden fixed inset-0 z-50 bg-ocean/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-      <button id="close-apk-modal" aria-label="Đóng" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer">✕</button>
+  <div id="apk-modal" role="dialog" aria-modal="true" aria-labelledby="apk-modal-title" class="hidden fixed inset-0 z-50 bg-primary/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-md w-full p-6 sm:p-8 shadow-elevated relative">
+      <button id="close-apk-modal" aria-label="Đóng" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-canvas hover:bg-highlight flex items-center justify-center text-primary font-bold cursor-pointer">✕</button>
 
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-12 h-12 rounded-2xl bg-ocean flex items-center justify-center text-2xl">📱</div>
+      <div class="flex items-center gap-3.5 mb-4">
+        <img src="src/assets/app-icon-dark.png" alt="TravAIy Icon" class="w-12 h-12 rounded-2xl shadow-sm" />
         <div>
-          <h3 id="apk-modal-title" class="font-display font-extrabold text-xl text-ocean">Tải TravAIy APK</h3>
-          <p class="text-xs text-slate-500" data-apk-meta>v1.0.0 • ~32 MB • Android 8.0+</p>
+          <h3 id="apk-modal-title" class="font-heading font-extrabold text-xl text-primary">Tải TravAIy APK</h3>
+          <p class="text-xs text-mutedtext font-semibold" data-apk-meta>v1.0.0 • ~32 MB • Android 8.0+</p>
         </div>
       </div>
 
-      <div id="apk-status-box" class="p-4 rounded-2xl bg-butter/50 border border-pastelorange/40 text-sm text-ocean mb-5">
-        <!-- Populated dynamically by app.js depending on whether APK_CONFIG.url is set -->
-      </div>
+      <div id="apk-status-box" class="p-4 rounded-2xl bg-highlight text-sm text-primary mb-5 leading-relaxed"></div>
 
-      <div class="flex items-center gap-4 p-3 rounded-2xl bg-slate-50 border border-slate-100 mb-5">
-        <div id="modal-qr-box" class="w-16 h-16 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden"></div>
-        <p class="text-xs text-slate-600 leading-relaxed">Nếu bạn đang dùng máy tính, hãy mở camera điện thoại Android và quét mã QR này để tải nhanh hơn.</p>
+      <div class="flex items-center gap-4 p-3 rounded-2xl bg-canvas mb-5">
+        <div id="modal-qr-box" class="w-16 h-16 rounded-xl bg-white border border-primary/10 flex items-center justify-center shrink-0 overflow-hidden"></div>
+        <p class="text-xs text-mutedtext leading-relaxed font-semibold">Nếu bạn đang dùng máy tính, hãy mở camera điện thoại Android và quét mã QR này để tải nhanh hơn.</p>
       </div>
 
       <div class="flex flex-col gap-2.5">
-        <a id="modal-download-link" href="#huong-dan-cai" class="w-full py-3.5 rounded-2xl bg-ocean text-white text-center font-bold hover:bg-ocean/90 transition-colors">
+        <a id="modal-download-link" href="#huong-dan-cai" class="w-full py-3.5 rounded-full bg-primary text-white text-center font-heading font-bold shadow-pill hover:bg-primary/90 transition-colors">
           Bắt đầu tải xuống (.apk)
         </a>
-        <a href="#huong-dan-cai" id="modal-guide-link" class="w-full py-2.5 text-center text-xs font-semibold text-ocean hover:underline">
+        <a href="#huong-dan-cai" id="modal-guide-link" class="w-full py-2 text-center text-xs font-bold text-primary hover:underline">
           Xem lại hướng dẫn cài đặt 3 bước →
         </a>
       </div>
@@ -659,14 +645,14 @@
   </div>
 
   <!-- ==================== PRIVACY & AI TRANSPARENCY MODAL ==================== -->
-  <div id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" class="hidden fixed inset-0 z-50 bg-ocean/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-      <button id="close-privacy-modal" aria-label="Đóng" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer">✕</button>
-      <h3 id="privacy-modal-title" class="font-display font-extrabold text-xl text-ocean mb-3">Chính sách bảo mật &amp; Minh bạch AI</h3>
-      <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
-        <p><strong>1. Quyền riêng tư dữ liệu:</strong> TravAIy chỉ lưu trữ thông tin sở thích chuyến đi khi có sự đồng ý của bạn và cho phép bạn cập nhật hoặc xóa bất cứ lúc nào.</p>
-        <p><strong>2. Giới hạn của AI:</strong> Lịch trình do AI đề xuất dựa trên dữ liệu địa điểm, thời tiết và ngân sách tham khảo. Bạn nên kiểm tra lại giờ mở cửa hoặc giá vé thực tế tại điểm đến trong các dịp lễ.</p>
-        <p><strong>3. Nội dung tài trợ:</strong> Nếu có địa điểm đối tác được tài trợ trong tương lai, TravAIy cam kết gắn nhãn minh bạch để bạn dễ dàng phân biệt.</p>
+  <div id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" class="hidden fixed inset-0 z-50 bg-primary/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-lg w-full p-6 sm:p-8 shadow-elevated relative">
+      <button id="close-privacy-modal" aria-label="Đóng" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-canvas hover:bg-highlight flex items-center justify-center text-primary font-bold cursor-pointer">✕</button>
+      <h3 id="privacy-modal-title" class="font-heading font-extrabold text-xl text-primary mb-3">Chính sách bảo mật &amp; Minh bạch AI</h3>
+      <div class="space-y-3 text-sm text-mutedtext leading-relaxed">
+        <p><strong class="text-primary">1. Quyền riêng tư dữ liệu:</strong> TravAIy chỉ lưu trữ thông tin sở thích chuyến đi khi có sự đồng ý của bạn và cho phép bạn cập nhật hoặc xóa bất cứ lúc nào.</p>
+        <p><strong class="text-primary">2. Giới hạn của AI:</strong> Lịch trình do AI đề xuất dựa trên dữ liệu địa điểm, thời tiết và ngân sách tham khảo. Bạn nên kiểm tra lại giờ mở cửa hoặc giá vé thực tế tại điểm đến trong các dịp lễ.</p>
+        <p><strong class="text-primary">3. Nội dung tài trợ:</strong> Nếu có địa điểm đối tác được tài trợ trong tương lai, TravAIy cam kết gắn nhãn minh bạch để bạn dễ dàng phân biệt.</p>
       </div>
     </div>
   </div>

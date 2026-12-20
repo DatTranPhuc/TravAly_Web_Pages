@@ -4,16 +4,17 @@
  * chỉ cần dán link tải trực tiếp vào thuộc tính `url` bên dưới.
  */
 const APK_CONFIG = {
-  url: "", // Ví dụ: "https://github.com/username/travaiy-web/releases/download/v1.0.0/TravAIy-v1.0.0.apk"
+  url: "", // Ví dụ: "https://github.com/DatTranPhuc/TravAly_Web_Pages/releases/download/v1.0.0/TravAIy-v1.0.0.apk"
   version: "v1.0.0",
   size: "~32 MB",
   minAndroid: "Android 8.0+",
 };
 
-// Dữ liệu 5 tính năng cốt lõi cho phần Interactive Preview
+// Dữ liệu 5 tính năng cốt lõi đồng bộ với prototype TravAIy
 const FEATURES_DATA = [
   {
     badge: "Lumi AI Planner ⭐",
+    mascot: "src/assets/mascot-laptop-happy.png",
     title: "Tạo lịch trình theo Ngân sách & Sở thích",
     desc: "Không đưa ra lịch trình rập khuôn. TravAIy tính toán chi phí ăn uống, vé tham quan và khoảng cách di chuyển để đảm bảo chuyến đi vừa túi tiền sinh viên.",
     mascotQuote: "“Ngân sách 2.5 triệu cho 3 ngày ở Đà Lạt? Để Lumi lo!”",
@@ -24,10 +25,11 @@ const FEATURES_DATA = [
     ],
   },
   {
-    badge: "Group Collaboration 🗳️",
+    badge: "Group Space & Vote 🗳️",
+    mascot: "src/assets/mascot-waving.png",
     title: "Bình chọn & Chốt kèo nhóm siêu nhanh",
-    desc: "Giải quyết triệt để cảnh gửi 50 link qua Messenger rồi không ai chốt. Mọi thành viên đều có thể đề xuất quán ăn, điểm chơi và vote ngay trong chuyến đi.",
-    mascotQuote: "“4/4 thành viên đã vote đồng ý Hồ Tuyền Lâm!”",
+    desc: "Giải quyết triệt để cảnh gửi 50 link qua Messenger rồi không ai chốt. Mọi thành viên vào Group Space để chat, đề xuất địa điểm và vote trực tiếp.",
+    mascotQuote: "“4/4 thành viên đã vote đồng ý Đồi Chè Cầu Đất!”",
     previewItems: [
       { label: "Đồi Chè Cầu Đất", value: "👍 4/4 thành viên đồng ý" },
       { label: "Lẩu gà lá é Tao Ngộ", value: "👍 3/4 thành viên đồng ý" },
@@ -36,17 +38,19 @@ const FEATURES_DATA = [
   },
   {
     badge: "Aeri Adaptive Engine ☁️",
+    mascot: "src/assets/mascot-thinking.png",
     title: "Tự động đổi phương án khi thời tiết xấu",
-    desc: "Kết hợp dữ liệu thời tiết & giờ mở cửa thực tế. Nếu điểm ngoài trời sắp có mưa, Aeri lập tức gợi ý điểm trong nhà gần nhất cùng tầm giá.",
+    desc: "Kết hợp dữ liệu thời tiết & giờ mở cửa thực tế. Nếu điểm ngoài trời sắp có mưa, hệ thống lập tức gợi ý điểm trong nhà gần nhất cùng tầm giá.",
     mascotQuote: "“16:30 có mưa nhẹ, mình chuyển sang cafe trong nhà nhé!”",
     previewItems: [
-      { label: "Cảnh báo", value: "Mưa nhẹ lúc 16:30 tại khu vực Hồ Xuân Hương" },
+      { label: "Cảnh báo", value: "Mưa nhẹ lúc 16:30 tại Hồ Xuân Hương" },
       { label: "Phương án thay thế", value: "Tiệm Cafe Túi Mơ To (cách 2.1km)" },
       { label: "Thao tác", value: "1 chạm để cập nhật cho cả nhóm" },
     ],
   },
   {
     badge: "Explore & Wishlist 🧭",
+    mascot: "src/assets/mascot-nonla.png",
     title: "Khám phá từ Review thật & Lưu Wishlist",
     desc: "Tổng hợp địa điểm đang thịnh hành kèm đánh giá thực tế từ cộng đồng du lịch tự túc. Thấy chỗ nào hay, lưu ngay vào Wishlist để dùng cho lần sau.",
     mascotQuote: "“62% bạn trẻ tin gợi ý từ người đi thật hơn quảng cáo!”",
@@ -57,9 +61,10 @@ const FEATURES_DATA = [
     ],
   },
   {
-    badge: "Expense & Recap 💸",
-    title: "Ghi chi tiêu nhóm & Lưu kỷ niệm Trip Recap",
-    desc: "Ai trả tiền ăn, ai trả tiền xe? Ghi nhanh ngay trên app để cuối chuyến chia tiền sòng phẳng. Kết thúc hành trình, xuất ngay ảnh Trip Recap cực xịn.",
+    badge: "Wallet, Expense & Recap 💸",
+    mascot: "src/assets/mascot-camera.png",
+    title: "Chia tiền nhóm, Ví giấy tờ & Trip Recap",
+    desc: "Lưu vé xe/khách sạn trong Travel Wallet, ghi chi tiêu để cuối chuyến chia tiền sòng phẳng, và xuất ngay ảnh Trip Recap / Photobooth cực xịn.",
     mascotQuote: "“Chuyến đi kết thúc trọn vẹn, cùng lưu lại kỷ niệm nhé!”",
     previewItems: [
       { label: "Tổng chi nhóm", value: "8.400.000đ (4 người)" },
@@ -108,17 +113,20 @@ function initFeatureTabs() {
     const item = FEATURES_DATA[index] || FEATURES_DATA[0];
     preview.innerHTML = `
       <div>
-        <span class="inline-block px-3 py-1 rounded-full bg-butter text-ocean text-xs font-extrabold">${item.badge}</span>
-        <h3 class="font-display font-extrabold text-2xl text-ocean mt-4">${item.title}</h3>
-        <p class="text-sm text-slate-600 mt-2 leading-relaxed">${item.desc}</p>
+        <div class="flex items-center justify-between gap-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-highlight text-primary text-xs font-extrabold">${item.badge}</span>
+          <img src="${item.mascot}" alt="${item.badge}" class="w-16 h-16 object-contain shrink-0" />
+        </div>
+        <h3 class="font-heading font-extrabold text-2xl text-primary mt-2">${item.title}</h3>
+        <p class="text-sm text-mutedtext mt-2 leading-relaxed">${item.desc}</p>
 
         <div class="mt-6 space-y-3">
           ${item.previewItems
             .map(
               (row) => `
-            <div class="p-3.5 rounded-2xl bg-cream border border-ocean/10 flex items-center justify-between gap-4">
-              <span class="text-xs font-semibold text-slate-500">${row.label}</span>
-              <span class="text-xs sm:text-sm font-bold text-ocean text-right">${row.value}</span>
+            <div class="p-3.5 rounded-2xl bg-white shadow-sm flex items-center justify-between gap-4">
+              <span class="text-xs font-bold text-mutedtext">${row.label}</span>
+              <span class="text-xs sm:text-sm font-extrabold text-primary text-right">${row.value}</span>
             </div>
           `
             )
@@ -126,7 +134,7 @@ function initFeatureTabs() {
         </div>
       </div>
 
-      <div class="mt-6 p-4 rounded-2xl bg-skybrand/20 border border-skybrand/40 text-xs sm:text-sm font-medium text-ocean italic">
+      <div class="mt-6 p-4 rounded-2xl bg-white border-l-4 border-accent text-xs sm:text-sm font-bold text-primary italic shadow-sm">
         ${item.mascotQuote}
       </div>
     `;
@@ -185,7 +193,6 @@ function initModals() {
     document.body.classList.remove("modal-open");
   };
 
-  // Update APK Modal state based on APK_CONFIG.url
   const hasRealApk = Boolean(APK_CONFIG.url && APK_CONFIG.url.trim() !== "");
   if (statusBox && downloadLink) {
     if (hasRealApk) {
@@ -193,7 +200,7 @@ function initModals() {
       downloadLink.href = APK_CONFIG.url;
       downloadLink.setAttribute("download", `TravAIy-${APK_CONFIG.version}.apk`);
     } else {
-      statusBox.innerHTML = `<strong>Bản giao diện xem trước (Preview):</strong> Link file <code class="px-1 py-0.5 bg-white rounded text-xs">.apk</code> chưa được gắn. Khi có file APK, bạn chỉ cần dán link vào biến <code class="px-1 py-0.5 bg-white rounded text-xs">APK_CONFIG.url</code> trong <code class="px-1 py-0.5 bg-white rounded text-xs">app.js</code>.`;
+      statusBox.innerHTML = `<strong>Bản giao diện xem trước (Preview):</strong> Link file <code class="px-1 py-0.5 bg-white rounded text-xs">.apk</code> chưa được gắn. Khi có file APK, bạn chỉ cần dán link vào biến <code class="px-1 py-0.5 bg-white rounded text-xs">APK_CONFIG.url</code> trong <code class="px-1 py-0.5 bg-white rounded text-xs">src/app.js</code>.`;
       downloadLink.href = "#huong-dan-cai";
       downloadLink.textContent = "Xem hướng dẫn cài đặt (Chưa gắn link APK)";
     }
@@ -225,7 +232,7 @@ function initModals() {
 
 function renderQrCodes() {
   const targetUrl = APK_CONFIG.url && APK_CONFIG.url.trim() !== "" ? APK_CONFIG.url : window.location.href;
-  const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=0A1680&data=${encodeURIComponent(targetUrl)}`;
+  const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=0F2C59&data=${encodeURIComponent(targetUrl)}`;
 
   ["hero-qr-box", "modal-qr-box"].forEach((id) => {
     const box = document.getElementById(id);
@@ -235,7 +242,7 @@ function renderQrCodes() {
     img.alt = "QR Code tải TravAIy APK";
     img.className = "w-full h-full object-contain p-1";
     img.onerror = () => {
-      box.innerHTML = `<span class="text-[10px] font-bold text-ocean text-center px-1">QR APK</span>`;
+      box.innerHTML = `<span class="text-[10px] font-bold text-primary text-center px-1">QR APK</span>`;
     };
     box.innerHTML = "";
     box.appendChild(img);
